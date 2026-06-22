@@ -117,22 +117,33 @@ function ProbMeter({ markers = [], height = 64, showHalf = true }) {
         ))}
         {markers.map((m, i) => {
           const pos = Math.min(1, Math.max(0, m.value));
-          // Las etiquetas de los extremos se alinean hacia dentro para no
-          // desbordar el viewport en móvil; la flecha sigue centrada en su valor.
-          const labelShift = pos <= 0.12 ? "translateX(50%)" : pos >= 0.88 ? "translateX(-50%)" : "none";
-          return (
-          <div key={i} style={{
-            position: "absolute", left: `${pos * 100}%`,
-            top: i % 2 ? height / 2 + 6 : -22, transform: "translateX(-50%)",
-            transition: "left .6s cubic-bezier(.22,1,.36,1)", textAlign: "center",
-          }}>
-            {i % 2 === 0 && <div className="az-mono" style={{ fontSize: 12, fontWeight: 700, color: m.color, marginBottom: 2, whiteSpace: "nowrap", transform: labelShift }}>{m.label}</div>}
-            <div style={{ width: 0, height: 0, margin: "0 auto",
+          const below = i % 2 === 1;
+          // Flecha y etiqueta van desacopladas: la flecha siempre centrada en su
+          // valor, y la etiqueta anclada hacia dentro en los extremos para que su
+          // caja no desborde el viewport en móvil (evita scroll horizontal).
+          const atStart = pos <= 0.12, atEnd = pos >= 0.88;
+          const labelPos = atEnd
+            ? { right: `${(1 - pos) * 100}%`, textAlign: "right" }
+            : atStart
+            ? { left: `${pos * 100}%`, textAlign: "left" }
+            : { left: `${pos * 100}%`, transform: "translateX(-50%)", textAlign: "center" };
+          return [
+            <div key={`a${i}`} style={{
+              position: "absolute", left: `${pos * 100}%`, transform: "translateX(-50%)",
+              top: below ? height / 2 + 8 : height / 2 - 19,
+              width: 0, height: 0,
               borderLeft: "7px solid transparent", borderRight: "7px solid transparent",
-              [i % 2 ? "borderBottom" : "borderTop"]: "11px solid " + m.color }} />
-            {i % 2 === 1 && <div className="az-mono" style={{ fontSize: 12, fontWeight: 700, color: m.color, marginTop: 2, whiteSpace: "nowrap", transform: labelShift }}>{m.label}</div>}
-          </div>
-          );
+              [below ? "borderBottom" : "borderTop"]: "11px solid " + m.color,
+              transition: "left .6s cubic-bezier(.22,1,.36,1)",
+            }} />,
+            <div key={`l${i}`} className="az-mono" style={{
+              position: "absolute", whiteSpace: "nowrap",
+              fontSize: 12, fontWeight: 700, color: m.color,
+              top: below ? height / 2 + 21 : -22,
+              transition: "left .6s cubic-bezier(.22,1,.36,1), right .6s cubic-bezier(.22,1,.36,1)",
+              ...labelPos,
+            }}>{m.label}</div>,
+          ];
         })}
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, color: C.muted, fontWeight: 700 }}>
