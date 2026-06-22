@@ -1,0 +1,32 @@
+/* Reset mínimo. Todo el diseño del cuaderno vive en components/Laboratorio.jsx
+   (estilos en línea y clases .az-*). Aquí solo aseguramos que el fondo llene la
+   pantalla y conectamos las fuentes de next/font con las clases .az-*. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.az-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.az-mono {
+  font-family: var(--font-mono), ui-monospace, "Courier New", monospace;
+}
