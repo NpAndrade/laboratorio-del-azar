@@ -944,7 +944,7 @@ export default function App() {
 
         <footer style={{ marginTop: 40, textAlign: "center", fontSize: 13, color: C.muted, fontWeight: 600 }}>
           <div>Hecho para estudiar juntos · predigo → compruebo → entiendo</div>
-          <div style={{ marginTop: 8, color: C.violet, fontWeight: 700 }}>Con cariño, dedicado a Nerea 💜</div>
+          <div style={{ marginTop: 8, color: C.violet, fontWeight: 700 }}>Hecho por Nerea con 💜</div>
         </footer>
       </div>
     </div>

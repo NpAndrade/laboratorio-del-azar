@@ -51,4 +51,4 @@ Para modificar el contenido, edita `components/Laboratorio.jsx`.
 
 ---
 
-Con cariño, dedicado a Nerea 💜
+Hecho por Nerea con 💜
