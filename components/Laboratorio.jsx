@@ -115,19 +115,25 @@ function ProbMeter({ markers = [], height = 64, showHalf = true }) {
             <div style={{ width: 2, height: 26, background: C.ink, opacity: 0.35, margin: "0 auto" }} />
           </div>
         ))}
-        {markers.map((m, i) => (
+        {markers.map((m, i) => {
+          const pos = Math.min(1, Math.max(0, m.value));
+          // Las etiquetas de los extremos se alinean hacia dentro para no
+          // desbordar el viewport en móvil; la flecha sigue centrada en su valor.
+          const labelShift = pos <= 0.12 ? "translateX(50%)" : pos >= 0.88 ? "translateX(-50%)" : "none";
+          return (
           <div key={i} style={{
-            position: "absolute", left: `${Math.min(1, Math.max(0, m.value)) * 100}%`,
+            position: "absolute", left: `${pos * 100}%`,
             top: i % 2 ? height / 2 + 6 : -22, transform: "translateX(-50%)",
             transition: "left .6s cubic-bezier(.22,1,.36,1)", textAlign: "center",
           }}>
-            {i % 2 === 0 && <div className="az-mono" style={{ fontSize: 12, fontWeight: 700, color: m.color, marginBottom: 2, whiteSpace: "nowrap" }}>{m.label}</div>}
+            {i % 2 === 0 && <div className="az-mono" style={{ fontSize: 12, fontWeight: 700, color: m.color, marginBottom: 2, whiteSpace: "nowrap", transform: labelShift }}>{m.label}</div>}
             <div style={{ width: 0, height: 0, margin: "0 auto",
               borderLeft: "7px solid transparent", borderRight: "7px solid transparent",
               [i % 2 ? "borderBottom" : "borderTop"]: "11px solid " + m.color }} />
-            {i % 2 === 1 && <div className="az-mono" style={{ fontSize: 12, fontWeight: 700, color: m.color, marginTop: 2, whiteSpace: "nowrap" }}>{m.label}</div>}
+            {i % 2 === 1 && <div className="az-mono" style={{ fontSize: 12, fontWeight: 700, color: m.color, marginTop: 2, whiteSpace: "nowrap", transform: labelShift }}>{m.label}</div>}
           </div>
-        ))}
+          );
+        })}
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, color: C.muted, fontWeight: 700 }}>
         <span>0 · imposible</span>{showHalf && <span>½ · igual de probable</span>}<span>seguro · 1</span>
