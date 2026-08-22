@@ -9,6 +9,7 @@
 html,
 body {
   min-height: 100vh;
+  min-height: 100dvh; /* en móvil, la barra del navegador no descuadra la altura */
   margin: 0;
   padding: 0;
 }
@@ -20,6 +21,9 @@ html {
 
 body {
   font-family: var(--font-body), system-ui, sans-serif;
+  /* mismo color que el papel del cuaderno: el overscroll y las zonas fuera de
+     la safe-area (PWA standalone) no destellan en blanco */
+  background-color: #eef2f8;
 }
 
 .az-display {

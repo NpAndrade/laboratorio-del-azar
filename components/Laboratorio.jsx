@@ -47,7 +47,7 @@ function arcPath(cx, cy, r, a0, a1) {
 }
 
 /* ---------- componentes base ---------- */
-function Btn({ children, onClick, color = C.violet, variant = "solid", active, disabled, style }) {
+function Btn({ children, onClick, color = C.violet, variant = "solid", active, disabled, style, className }) {
   const base = {
     fontFamily: "var(--font-body), sans-serif",
     fontWeight: 800,
@@ -65,7 +65,7 @@ function Btn({ children, onClick, color = C.violet, variant = "solid", active, d
   const ghost = { ...base, background: "transparent", color };
   const s = variant === "soft" ? soft : variant === "ghost" ? ghost : solid;
   return (
-    <button onClick={disabled ? undefined : onClick} style={{ ...s, ...style }}
+    <button className={className} onClick={disabled ? undefined : onClick} style={{ ...s, ...style }}
       onMouseDown={(e) => (e.currentTarget.style.transform = "scale(0.96)")}
       onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
       onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}>
@@ -232,7 +232,7 @@ function BolsaComparador() {
       <h3 className="az-display" style={hStyle}>¿Qué canica es más fácil de sacar?</h3>
       <p style={pStyle}>Cambia cuántas canicas hay de cada color. <b>Sin contar fracciones todavía</b>: aquí solo comparamos «más fácil / menos fácil».</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "center" }}>
-        <div style={{ flex: "1 1 260px", minWidth: 240, background: "linear-gradient(180deg,#F7FAFE,#EAF1FA)",
+        <div style={{ flex: "1 1 260px", minWidth: "min(240px, 100%)", background: "linear-gradient(180deg,#F7FAFE,#EAF1FA)",
           border: "1px solid " + C.line, borderRadius: 18, padding: 14, minHeight: 120, alignContent: "center",
           display: "flex", flexWrap: "wrap", justifyContent: "center" }}>
           {total === 0 ? <span style={{ color: C.muted, fontWeight: 700 }}>La bolsa está vacía</span> :
@@ -243,9 +243,9 @@ function BolsaComparador() {
             <div key={k} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
               <Marble color={COLORMAP[k]} s={18} />
               <span style={{ width: 56, fontWeight: 800, color: COLORMAP[k], textTransform: "capitalize" }}>{k}</span>
-              <Btn variant="soft" color={C.ink} onClick={() => set(k, -1)} style={{ padding: "4px 12px" }}>−</Btn>
+              <Btn variant="soft" color={C.ink} className="az-tap" onClick={() => set(k, -1)} style={{ padding: "6px 14px", position: "relative" }}>−</Btn>
               <span className="az-mono" style={{ width: 22, textAlign: "center", fontWeight: 700 }}>{bag[k]}</span>
-              <Btn variant="soft" color={C.ink} onClick={() => set(k, +1)} style={{ padding: "4px 12px" }}>+</Btn>
+              <Btn variant="soft" color={C.ink} className="az-tap" onClick={() => set(k, +1)} style={{ padding: "6px 14px", position: "relative" }}>+</Btn>
             </div>
           ))}
         </div>
@@ -408,7 +408,7 @@ function RuletaTramposa() {
           </div>
         </div>
 
-        <div style={{ flex: "1 1 240px", minWidth: 240 }}>
+        <div style={{ flex: "1 1 240px", minWidth: "min(240px, 100%)" }}>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
             <Btn color={C.green} onClick={spinOnce}>Girar 1 vez</Btn>
             <Btn variant="soft" color={C.green} onClick={() => spinMany(50)}>Girar 50</Btn>
@@ -483,11 +483,11 @@ function GranExperimento() {
         <Btn variant="soft" color={C.violet} active={mode === "moneda"} onClick={() => reset("moneda")}>🪙 Moneda</Btn>
         <Btn variant="soft" color={C.violet} active={mode === "dado"} onClick={() => reset("dado")}>🎲 Dado</Btn>
         {mode === "dado" && (
-          <span style={{ display: "flex", alignItems: "center", gap: 6, marginLeft: 6 }}>
+          <span style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginLeft: 6, rowGap: 8 }}>
             <span style={{ fontWeight: 700, color: C.muted, fontSize: 14 }}>busco el</span>
             {[1, 2, 3, 4, 5, 6].map((f) => (
-              <button key={f} onClick={() => reset("dado", f)} style={{
-                width: 34, height: 34, borderRadius: 9, cursor: "pointer", fontWeight: 800,
+              <button key={f} className="az-tap4" onClick={() => reset("dado", f)} style={{
+                width: 36, height: 36, borderRadius: 9, cursor: "pointer", fontWeight: 800,
                 border: "2px solid " + (target === f ? C.violet : C.line),
                 background: target === f ? C.violet : "#fff", color: target === f ? "#fff" : C.ink,
               }}>{f}</button>
@@ -510,7 +510,7 @@ function GranExperimento() {
           <div style={{ fontSize: 13, color: C.muted, fontWeight: 700, marginTop: 6 }}>Probabilidad teórica</div>
           <div className="az-mono" style={{ fontSize: 20, fontWeight: 700, color: C.green }}>{mode === "moneda" ? "1/2 = 50%" : "1/6 ≈ 16,7%"}</div>
         </div>
-        <div style={{ flex: "2 1 320px", minWidth: 280 }}>
+        <div style={{ flex: "2 1 320px", minWidth: "min(280px, 100%)" }}>
           <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ background: C.paper, borderRadius: 12, border: "1px solid " + C.line }}>
             <line x1="0" y1={H - theo * H} x2={W} y2={H - theo * H} stroke={C.green} strokeWidth="2" strokeDasharray="6 5" />
             <text x={W - 6} y={H - theo * H - 6} textAnchor="end" fontSize="12" fill={C.green} fontWeight="700" style={{ fontFamily: "var(--font-mono), monospace" }}>teórica</text>
@@ -567,7 +567,7 @@ function TableroFrecuencias() {
         <tbody>
           {DEPS.map((d) => (
             <tr key={d.k} style={{ borderTop: "1px solid " + C.line }}>
-              <td style={td}><b>{d.k}</b> <button onClick={() => add(d.k, -1)} style={miniBtn}>−</button></td>
+              <td style={td}><b>{d.k}</b> <button className="az-tap" onClick={() => add(d.k, -1)} style={miniBtn}>−</button></td>
               <td style={td}><div style={{ height: 14, width: N ? `${(v[d.k] / N) * 100}%` : 0, minWidth: v[d.k] ? 6 : 0, background: d.c, borderRadius: 7, transition: "width .3s" }} /></td>
               <td style={td} className="az-mono"><b>{v[d.k]}</b></td>
               <td style={td} className="az-mono">{N ? `${frac(v[d.k], N)} = ${pct(v[d.k] / N)}` : "—"}</td>
@@ -612,7 +612,7 @@ function EvaJuan() {
     <Card accent={C.gold}>
       <h3 className="az-display" style={hStyle}>¿Vale lo mismo «5 votos»?</h3>
       <p style={pStyle}>Eva preguntó a <b>10</b> personas; Juan, a <b>30</b>. Las dos opciones de abajo sacaron <b>5 votos</b>. Cambia la vista y mira qué pasa.</p>
-      <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
         <Btn variant="soft" color={C.gold} active={!rel} onClick={() => setView("absoluta")}>Frecuencia absoluta</Btn>
         <Btn variant="soft" color={C.gold} active={rel} onClick={() => setView("relativa")}>Frecuencia relativa</Btn>
       </div>
@@ -660,7 +660,8 @@ function MediaModaLab() {
       <h3 className="az-display" style={hStyle}>Laboratorio de media y moda</h3>
       <p style={pStyle}>Sube y baja las torres. La <b>moda</b> es la altura que más se repite. La <b>media</b> es repartir por igual: pulsa <i>Igualar</i> y mira cómo todas llegan a la misma altura.</p>
 
-      <div style={{ position: "relative", display: "flex", alignItems: "flex-end", justifyContent: "center", gap: 14, height: PH + 80, background: "linear-gradient(180deg,#FBFCFF,#F1F4FA)", borderRadius: 16, border: "1px solid " + C.line, padding: "10px 14px 0" }}>
+      <div className="az-tablewrap" style={{ background: "linear-gradient(180deg,#FBFCFF,#F1F4FA)", borderRadius: 16, border: "1px solid " + C.line }}>
+      <div className="az-torres" style={{ position: "relative", display: "flex", alignItems: "flex-end", justifyContent: "center", height: PH + 80, width: "max-content", minWidth: "100%", margin: "0 auto" }}>
         <div style={{ position: "absolute", left: 0, right: 0, bottom: (mean / maxH) * PH, height: 0, borderTop: "2px dashed " + C.violet, zIndex: 2 }}>
           <span className="az-mono" style={{ position: "absolute", right: 6, top: -20, color: C.violet, fontWeight: 700, fontSize: 13, background: "#fff", padding: "0 4px", borderRadius: 6 }}>media {Math.round(mean * 10) / 10}</span>
         </div>
@@ -670,12 +671,12 @@ function MediaModaLab() {
           return (
             <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
               <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                <button onClick={() => setBar(i, +1)} style={stepBtn}>▲</button>
-                <button onClick={() => setBar(i, -1)} style={stepBtn}>▼</button>
+                <button className="az-step az-step-up" onClick={() => setBar(i, +1)} style={stepBtn}>▲</button>
+                <button className="az-step az-step-down" onClick={() => setBar(i, -1)} style={stepBtn}>▼</button>
               </div>
               <div className="az-mono" style={{ fontWeight: 700, color: isMode ? C.gold : C.ink, fontSize: 13 }}>{equal ? Math.round(mean * 10) / 10 : b}</div>
-              <div style={{
-                width: 34, height: Math.max(2, h), borderRadius: "8px 8px 3px 3px",
+              <div className="az-torre" style={{
+                height: Math.max(2, h), borderRadius: "8px 8px 3px 3px",
                 background: isMode ? `linear-gradient(180deg,${C.gold},#E59B17)` : `linear-gradient(180deg,${C.violet},#4B36C9)`,
                 boxShadow: isMode ? "0 0 0 3px " + C.gold + "33" : "none",
                 transition: "height .6s cubic-bezier(.22,1,.36,1), background .3s",
@@ -683,6 +684,7 @@ function MediaModaLab() {
             </div>
           );
         })}
+      </div>
       </div>
 
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
@@ -757,8 +759,8 @@ function MedianaRangoLab() {
             <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5 }}>
               {!ordenado && (
                 <div style={{ display: "flex", gap: 3 }}>
-                  <button onClick={() => set(i, +1)} style={stepBtn}>▲</button>
-                  <button onClick={() => set(i, -1)} style={stepBtn}>▼</button>
+                  <button className="az-step az-step-up" onClick={() => set(i, +1)} style={stepBtn}>▲</button>
+                  <button className="az-step az-step-down" onClick={() => set(i, -1)} style={stepBtn}>▼</button>
                 </div>
               )}
               <div className="az-mono" style={{
@@ -816,13 +818,13 @@ function MedianaRangoLab() {
 /* ============================================================
    ESTILOS COMPARTIDOS
    ============================================================ */
-const hStyle = { fontSize: 22, color: C.ink, margin: "0 0 6px" };
+const hStyle = { fontSize: "clamp(19px, 5.5vw, 22px)", color: C.ink, margin: "0 0 6px" };
 const pStyle = { fontSize: 15, color: C.muted, fontWeight: 600, margin: "0 0 16px", lineHeight: 1.55 };
 const td = { padding: "9px 8px", color: C.ink };
 const tdH = { padding: "6px 8px", fontWeight: 800, fontSize: 12.5, textTransform: "uppercase", letterSpacing: 0.4 };
 const statBox = { flex: "1 1 200px", background: C.paper, borderRadius: 14, border: "1px solid " + C.line, padding: "12px 16px" };
-const miniBtn = { marginLeft: 6, border: "1px solid " + C.line, background: "#fff", borderRadius: 8, cursor: "pointer", fontWeight: 800, color: C.muted, width: 32, height: 32, fontSize: 16, verticalAlign: "middle", touchAction: "manipulation" };
-const stepBtn = { width: 40, height: 28, fontSize: 13, border: "1px solid " + C.line, background: "#fff", borderRadius: 8, cursor: "pointer", color: C.ink, lineHeight: 1, touchAction: "manipulation" };
+const miniBtn = { marginLeft: 6, border: "1px solid " + C.line, background: "#fff", borderRadius: 8, cursor: "pointer", fontWeight: 800, color: C.muted, width: 32, height: 32, fontSize: 16, verticalAlign: "middle", touchAction: "manipulation", position: "relative" };
+const stepBtn = { fontSize: 13, border: "1px solid " + C.line, background: "#fff", borderRadius: 8, cursor: "pointer", color: C.ink, lineHeight: 1, touchAction: "manipulation", position: "relative" };
 
 /* ============================================================
    NAVEGACIÓN + APP
@@ -850,27 +852,53 @@ export default function App() {
         .az-app *{box-sizing:border-box;}
         .az-nav{-webkit-overflow-scrolling:touch;scrollbar-width:none;}
         .az-nav::-webkit-scrollbar{display:none;}
-        .az-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+        .az-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;contain:inline-size;}
+        /* Contenido dentro de la zona segura (notch, esquinas y barra de inicio en PWA standalone) */
+        .az-main{max-width:900px;margin:0 auto;
+          padding:calc(26px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(60px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px));}
+        /* Franja fija que pinta el fondo bajo la barra de estado en standalone (altura 0 en navegador normal) */
+        .az-statusbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);
+          background:rgba(238,242,248,0.92);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+          z-index:20;pointer-events:none;}
+        /* Halos táctiles: amplían la zona pulsable hasta ~44px sin cambiar el aspecto */
+        .az-tap,.az-tap4,.az-step{position:relative;}
+        .az-tap::after{content:"";position:absolute;inset:-6px;}
+        .az-tap4::after{content:"";position:absolute;inset:-4px;}
+        .az-step::after{content:"";position:absolute;left:-2px;right:-2px;height:14px;}
+        .az-step{width:40px;height:30px;}
+        .az-torres{gap:12px;padding:10px 14px 0;}
+        .az-torre{width:34px;}
+        /* A 320-360px las 5 torres por defecto no caben: encogemos lo justo para
+           que quepan sin scroll y la etiqueta de la media siga a la vista. */
+        @media (max-width:359px){
+          .az-step{width:32px;}
+          .az-torres{gap:8px;padding:10px 10px 0;}
+          .az-torre{width:30px;}
+        }
+        .az-step-up::after{bottom:100%;}
+        .az-step-down::after{top:100%;}
         @media (prefers-reduced-motion: reduce){.az-app *{transition:none !important;animation:none !important;}}
       `}</style>
 
-      <div style={{ maxWidth: 900, margin: "0 auto", padding: "26px 18px 60px" }}>
+      <div className="az-statusbar" aria-hidden="true" />
+
+      <div className="az-main">
         {/* HERO */}
         <header style={{ marginBottom: 18 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
             <span style={{ fontSize: 30 }}>🎲</span>
             <span className="az-mono" style={{ fontSize: 12.5, letterSpacing: 1.5, color: C.violet, fontWeight: 700, textTransform: "uppercase" }}>Unidad 12 · cuaderno interactivo</span>
           </div>
-          <h1 className="az-display" style={{ fontSize: 40, lineHeight: 1.05, margin: "0 0 8px", color: C.ink, fontWeight: 700 }}>
+          <h1 className="az-display" style={{ fontSize: "clamp(30px, 9vw, 40px)", lineHeight: 1.05, margin: "0 0 8px", color: C.ink, fontWeight: 700 }}>
             El laboratorio del azar
           </h1>
-          <p style={{ fontSize: 16.5, color: C.muted, fontWeight: 600, maxWidth: 640, lineHeight: 1.5, margin: 0 }}>
+          <p style={{ fontSize: "clamp(15px, 4.3vw, 16.5px)", color: C.muted, fontWeight: 600, maxWidth: 640, lineHeight: 1.5, margin: 0 }}>
             Probabilidad y estadística para 5º de primaria. Cada actividad funciona igual: <b style={{ color: C.ink }}>predices</b>, <b style={{ color: C.ink }}>compruebas</b> y <b style={{ color: C.ink }}>entiendes por qué</b>.
           </p>
         </header>
 
         {/* NAV */}
-        <nav className="az-nav" style={{ display: "flex", gap: 8, flexWrap: "nowrap", overflowX: "auto", marginBottom: 24, position: "sticky", top: 0, zIndex: 10, background: C.paper + "EE", padding: "8px 0", backdropFilter: "blur(4px)" }}>
+        <nav className="az-nav" style={{ display: "flex", gap: 8, flexWrap: "nowrap", overflowX: "auto", marginBottom: 24, position: "sticky", top: "env(safe-area-inset-top, 0px)", zIndex: 10, background: C.paper + "EE", padding: "8px 0", backdropFilter: "blur(4px)" }}>
           {LESSONS.map((l) => {
             const on = active === l.id;
             return (
@@ -979,9 +1007,9 @@ const LESSON_SUB = {
 function SectionIntro({ color, num, title, text }) {
   return (
     <div style={{ background: color + "12", border: "1px solid " + color + "44", borderRadius: 18, padding: "16px 20px", display: "flex", gap: 14, alignItems: "center" }}>
-      <span className="az-display" style={{ fontSize: 34, color, lineHeight: 1, fontWeight: 700 }}>{num}</span>
+      <span className="az-display" style={{ fontSize: "clamp(26px, 7.5vw, 34px)", color, lineHeight: 1, fontWeight: 700 }}>{num}</span>
       <div>
-        <div className="az-display" style={{ fontSize: 21, color: C.ink }}>{title}</div>
+        <div className="az-display" style={{ fontSize: "clamp(18px, 5vw, 21px)", color: C.ink }}>{title}</div>
         <div style={{ fontSize: 14.5, color: C.muted, fontWeight: 600, lineHeight: 1.45 }}>{text}</div>
       </div>
     </div>
