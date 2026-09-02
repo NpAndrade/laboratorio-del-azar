@@ -3,8 +3,8 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
 
 /* ============================================================
-   EL LABORATORIO DEL AZAR — Unidad 12 (Probabilidad y Estadística)
-   Cuaderno interactivo de probabilidad y estadística para 5º de primaria.
+   EL LABORATORIO DEL AZAR — Probabilidad y Estadística
+   Cuaderno interactivo de probabilidad y estadística para 6º de primaria.
    Patrón de cada actividad: predigo -> compruebo -> entiendo
    ============================================================ */
 
@@ -34,7 +34,8 @@ function frac(n, d) {
   const nn = n / g, dd = d / g;
   return dd === 1 ? `${nn}` : `${nn}/${dd}`;
 }
-const pct = (x) => `${Math.round(x * 1000) / 10}%`;
+const dec = (x) => String(x).replace(".", ",");
+const pct = (x) => `${dec(Math.round(x * 1000) / 10)}%`;
 const polar = (cx, cy, r, deg) => {
   const a = (deg - 90) * (Math.PI / 180);
   return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
@@ -230,7 +231,7 @@ function BolsaComparador() {
   return (
     <Card accent={C.blue}>
       <h3 className="az-display" style={hStyle}>¿Qué canica es más fácil de sacar?</h3>
-      <p style={pStyle}>Cambia cuántas canicas hay de cada color. <b>Sin contar fracciones todavía</b>: aquí solo comparamos «más fácil / menos fácil».</p>
+      <p style={pStyle}>Cambia cuántas canicas hay de cada color. <b>Sin usar fracciones todavía</b>: aquí solo comparamos «más fácil / menos fácil».</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "center" }}>
         <div style={{ flex: "1 1 260px", minWidth: "min(240px, 100%)", background: "linear-gradient(180deg,#F7FAFE,#EAF1FA)",
           border: "1px solid " + C.line, borderRadius: 18, padding: 14, minHeight: 120, alignContent: "center",
@@ -262,7 +263,7 @@ function BolsaComparador() {
               ? `¡Bien visto! Hay empate: ${tops.join(" y ")} son igual de probables (los que más hay).`
               : tops.includes(guess)
                 ? `¡Correcto! El ${guess} es lo más probable porque es del que más canicas hay.`
-                : `Casi: lo más probable es el ${tops.join(" o ")}, porque hay más canicas de ese color.`}
+                : `Casi: lo más probable es el ${tops.join(" o el ")}, porque hay más canicas de ese color.`}
           </div>
         )}
       </div>
@@ -611,7 +612,7 @@ function EvaJuan() {
   return (
     <Card accent={C.gold}>
       <h3 className="az-display" style={hStyle}>¿Vale lo mismo «5 votos»?</h3>
-      <p style={pStyle}>Eva preguntó a <b>10</b> personas; Juan, a <b>30</b>. Las dos opciones de abajo sacaron <b>5 votos</b>. Cambia la vista y mira qué pasa.</p>
+      <p style={pStyle}>Eva preguntó a <b>10</b> personas; Juan, a <b>30</b>. En las dos encuestas hubo una opción con <b>5 votos</b>. Cambia la vista y mira qué pasa.</p>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
         <Btn variant="soft" color={C.gold} active={!rel} onClick={() => setView("absoluta")}>Frecuencia absoluta</Btn>
         <Btn variant="soft" color={C.gold} active={rel} onClick={() => setView("relativa")}>Frecuencia relativa</Btn>
@@ -663,7 +664,7 @@ function MediaModaLab() {
       <div className="az-tablewrap" style={{ background: "linear-gradient(180deg,#FBFCFF,#F1F4FA)", borderRadius: 16, border: "1px solid " + C.line }}>
       <div className="az-torres" style={{ position: "relative", display: "flex", alignItems: "flex-end", justifyContent: "center", height: PH + 80, width: "max-content", minWidth: "100%", margin: "0 auto" }}>
         <div style={{ position: "absolute", left: 0, right: 0, bottom: (mean / maxH) * PH, height: 0, borderTop: "2px dashed " + C.violet, zIndex: 2 }}>
-          <span className="az-mono" style={{ position: "absolute", right: 6, top: -20, color: C.violet, fontWeight: 700, fontSize: 13, background: "#fff", padding: "0 4px", borderRadius: 6 }}>media {Math.round(mean * 10) / 10}</span>
+          <span className="az-mono" style={{ position: "absolute", right: 6, top: -20, color: C.violet, fontWeight: 700, fontSize: 13, background: "#fff", padding: "0 4px", borderRadius: 6 }}>media {dec(Math.round(mean * 10) / 10)}</span>
         </div>
         {bars.map((b, i) => {
           const h = (equal ? mean : b) / maxH * PH;
@@ -674,7 +675,7 @@ function MediaModaLab() {
                 <button className="az-step az-step-up" onClick={() => setBar(i, +1)} style={stepBtn}>▲</button>
                 <button className="az-step az-step-down" onClick={() => setBar(i, -1)} style={stepBtn}>▼</button>
               </div>
-              <div className="az-mono" style={{ fontWeight: 700, color: isMode ? C.gold : C.ink, fontSize: 13 }}>{equal ? Math.round(mean * 10) / 10 : b}</div>
+              <div className="az-mono" style={{ fontWeight: 700, color: isMode ? C.gold : C.ink, fontSize: 13 }}>{equal ? dec(Math.round(mean * 10) / 10) : b}</div>
               <div className="az-torre" style={{
                 height: Math.max(2, h), borderRadius: "8px 8px 3px 3px",
                 background: isMode ? `linear-gradient(180deg,${C.gold},#E59B17)` : `linear-gradient(180deg,${C.violet},#4B36C9)`,
@@ -697,7 +698,7 @@ function MediaModaLab() {
       <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 14 }}>
         <div style={statBox}>
           <div style={{ fontSize: 13, color: C.muted, fontWeight: 700 }}>Media (promedio)</div>
-          <div className="az-mono" style={{ fontSize: 26, fontWeight: 700, color: C.violet }}>{sum} ÷ {bars.length} = {Math.round(mean * 100) / 100}</div>
+          <div className="az-mono" style={{ fontSize: 26, fontWeight: 700, color: C.violet }}>{sum} ÷ {bars.length} = {dec(Math.round(mean * 100) / 100)}</div>
         </div>
         <div style={statBox}>
           <div style={{ fontSize: 13, color: C.muted, fontWeight: 700 }}>Moda (lo más repetido)</div>
@@ -789,7 +790,7 @@ function MedianaRangoLab() {
           <div style={statBox}>
             <div style={{ fontSize: 13, color: C.muted, fontWeight: 700 }}>Mediana (el del medio)</div>
             <div className="az-mono" style={{ fontSize: 22, fontWeight: 700, color: C.gold }}>
-              {odd ? `${medianaVal}` : `(${sorted[mid - 1]} + ${sorted[mid]}) ÷ 2 = ${medianaVal}`}
+              {odd ? dec(medianaVal) : `(${sorted[mid - 1]} + ${sorted[mid]}) ÷ 2 = ${dec(medianaVal)}`}
             </div>
             {!odd && <div style={{ fontSize: 12.5, color: C.muted, fontWeight: 600, marginTop: 2 }}>Hay {n} datos (número par): se hace la media de los dos del medio.</div>}
           </div>
@@ -799,14 +800,14 @@ function MedianaRangoLab() {
           </div>
           <div style={statBox}>
             <div style={{ fontSize: 13, color: C.muted, fontWeight: 700 }}>Media (para comparar)</div>
-            <div className="az-mono" style={{ fontSize: 22, fontWeight: 700, color: C.muted }}>{Math.round(mean * 100) / 100}</div>
+            <div className="az-mono" style={{ fontSize: 22, fontWeight: 700, color: C.muted }}>{dec(Math.round(mean * 100) / 100)}</div>
           </div>
         </div>
       )}
 
       {ordenado && Math.abs(mean - medianaVal) >= 2 && (
         <div style={{ marginTop: 12, padding: 12, background: C.paper, borderRadius: 12, border: "1px solid " + C.line, fontWeight: 700, color: C.ink }}>
-          Fíjate: la <b>media</b> ({Math.round(mean * 100) / 100}) y la <b>mediana</b> ({medianaVal}) salen distintas. Un dato muy {max - medianaVal > medianaVal - min ? "grande" : "pequeño"} «tira» de la media, pero la mediana, como solo mira el del centro, casi no se entera.
+          Fíjate: la <b>media</b> ({dec(Math.round(mean * 100) / 100)}) y la <b>mediana</b> ({dec(medianaVal)}) salen distintas. Un dato muy {max - medianaVal > medianaVal - min ? "grande" : "pequeño"} «tira» de la media, pero la mediana, como solo mira el del centro, casi no se entera.
         </div>
       )}
 
@@ -887,13 +888,13 @@ export default function App() {
         <header style={{ marginBottom: 18 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
             <span style={{ fontSize: 30 }}>🎲</span>
-            <span className="az-mono" style={{ fontSize: 12.5, letterSpacing: 1.5, color: C.violet, fontWeight: 700, textTransform: "uppercase" }}>Unidad 12 · cuaderno interactivo</span>
+            <span className="az-mono" style={{ fontSize: 12.5, letterSpacing: 1.5, color: C.violet, fontWeight: 700, textTransform: "uppercase" }}>Cuaderno interactivo · Probabilidad y estadística</span>
           </div>
           <h1 className="az-display" style={{ fontSize: "clamp(30px, 9vw, 40px)", lineHeight: 1.05, margin: "0 0 8px", color: C.ink, fontWeight: 700 }}>
             El laboratorio del azar
           </h1>
           <p style={{ fontSize: "clamp(15px, 4.3vw, 16.5px)", color: C.muted, fontWeight: 600, maxWidth: 640, lineHeight: 1.5, margin: 0 }}>
-            Probabilidad y estadística para 5º de primaria. Cada actividad funciona igual: <b style={{ color: C.ink }}>predices</b>, <b style={{ color: C.ink }}>compruebas</b> y <b style={{ color: C.ink }}>entiendes por qué</b>.
+            Para 6º de primaria. Cada actividad funciona igual: <b style={{ color: C.ink }}>predices</b>, <b style={{ color: C.ink }}>compruebas</b> y <b style={{ color: C.ink }}>entiendes por qué</b>.
           </p>
         </header>
 
@@ -926,9 +927,9 @@ export default function App() {
               <h3 className="az-display" style={hStyle}>La idea más importante de todo el tema</h3>
               <p style={pStyle}>Cuando no podemos saber seguro qué va a pasar, lo medimos con una <b>probabilidad</b>: un número entre <b>0</b> (imposible) y <b>1</b> (seguro). Esta recta aparecerá una y otra vez.</p>
               <ProbMeter markers={[
-                { value: 0, color: C.red, label: "sacar un 7 en un dado" },
-                { value: 0.5, color: C.violet, label: "cara al lanzar la moneda" },
-                { value: 1, color: C.green, label: "que salga del 1 al 6" },
+                { value: 0, color: C.red, label: "sacar un 7 en el dado" },
+                { value: 0.5, color: C.violet, label: "sacar cara en la moneda" },
+                { value: 1, color: C.green, label: "sacar del 1 al 6" },
               ]} />
             </Card>
             <div style={{ display: "grid", gap: 14, gridTemplateColumns: "1fr" }}>
@@ -961,7 +962,7 @@ export default function App() {
         )}
         {active === "l2" && (
           <div style={{ display: "grid", gap: 18 }}>
-            <SectionIntro color={C.red} num="2" title="Mide la probabilidad" text="Ahora ponemos número: una fracción de casos favorables entre posibles… con cuidado de que los casos pesen igual." />
+            <SectionIntro color={C.red} num="2" title="Mide la probabilidad" text="Ahora le ponemos número: una fracción de casos favorables entre posibles… con cuidado de que los casos pesen igual." />
             <LaplaceDado />
             <RuletaTramposa />
             <GranExperimento />
@@ -998,10 +999,10 @@ export default function App() {
 
 const LESSON_SUB = {
   l1: "Más probable y menos probable",
-  l2: "La fracción del azar, la ruleta tramposa y el gran experimento",
-  l3: "Frecuencia absoluta y relativa · Eva contra Juan",
+  l2: "La fracción del azar · La ruleta tramposa · El gran experimento",
+  l3: "Frecuencia absoluta y relativa · Eva y Juan",
   l4: "El promedio y lo que más se repite",
-  l5: "El valor del medio y cómo de separados están los datos",
+  l5: "El valor del medio y cuánto se separan los datos",
 };
 
 function SectionIntro({ color, num, title, text }) {

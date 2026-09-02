@@ -25,7 +25,7 @@ const spaceMono = Space_Mono({
 export const metadata = {
   title: "El laboratorio del azar · Probabilidad y Estadística",
   description:
-    "Cuaderno interactivo de Probabilidad y Estadística para 5º de primaria. Aprende con el patrón predigo → compruebo → entiendo.",
+    "Cuaderno interactivo de Probabilidad y Estadística para 6º de primaria. Aprende con el patrón predigo → compruebo → entiendo.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

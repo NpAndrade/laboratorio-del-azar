@@ -1,6 +1,6 @@
 # El laboratorio del azar 🎲
 
-Cuaderno interactivo de **Probabilidad y Estadística** (Unidad 12) para **5º de primaria**.
+Cuaderno interactivo de **Probabilidad y Estadística** para **6º de primaria**.
 Cada actividad sigue el patrón **predigo → compruebo → entiendo**.
 
 Hecho con **Next.js** (App Router). No necesita base de datos ni servidor: toda la

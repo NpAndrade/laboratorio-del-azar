@@ -1,7 +1,7 @@
 {
   "name": "El laboratorio del azar",
   "short_name": "Lab del azar",
-  "description": "Cuaderno interactivo de Probabilidad y Estadística para 5º de primaria.",
+  "description": "Cuaderno interactivo de Probabilidad y Estadística para 6º de primaria.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#EEF2F8",
