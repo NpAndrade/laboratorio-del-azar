@@ -2,16 +2,15 @@
   "name": "El laboratorio del azar",
   "short_name": "Lab del azar",
   "description": "Cuaderno interactivo de Probabilidad y Estadística para 6º de primaria.",
+  "lang": "es",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#EEF2F8",
   "theme_color": "#6C4DF6",
   "icons": [
-    {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
